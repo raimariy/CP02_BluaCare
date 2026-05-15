@@ -1,0 +1,458 @@
+tarefa,tecnica,input,resposta,esperado,acuracia,tokens_prompt,tempo_ms
+classificacao_urgencia,zero_shot,Estou com dor de cabeça leve e febre baixa desde ontem.,"**Urgência clínica:** **BAIXA**
+
+1. **Sintomas**  
+   - Dor de cabeça leve, de início recente (há ~24 h).  
+   - Febre baixa (geralmente ≤ 38 °C",BAIXA,1.0,115,2995.84
+classificacao_urgencia,few_shot,Estou com dor de cabeça leve e febre baixa desde ontem.,BAIXA,BAIXA,1.0,178,1169.53
+classificacao_urgencia,chain_of_thought,Estou com dor de cabeça leve e febre baixa desde ontem.,"**Passo 1 – Identifique os sintomas principais**  
+- Dor de cabeça (leve)  
+- Febre baixa (desde ontem)
+
+**Passo 2 – Avalie sinais de gravidade**  
+- Não há relato de rigidez de nuca, confusão mental, vômitos persistentes, déficit neurológico, dor torácica, dispneia ou piora rápida.  
+- Sinais vitais não informados, mas a descrição sugere ausência de instabilidade hemodinâmica.
+
+**Passo 3 – Considere duração e intensidade**  
+- Duração: 1 dia.  
+- Intensidade: dor de cabeça leve, febre baixa (geralmente <38,5 °C).  
+
+**Passo 4 – Classifique a urgência**  
+- Diante da ausência de sinais de alerta e da baixa intensidade dos sintomas, a situação não requer atendimento imediato.  
+- **Classificação: BAIXA**
+
+---
+
+**CONCLUSÃO:**  
+Diagn",BAIXA,1.0,188,2831.59
+classificacao_urgencia,role_prompting,Estou com dor de cabeça leve e febre baixa desde ontem.,**Verde** – baixa prioridade; dor de cabeça leve e febre baixa são sinais de baixa urgência clínica. Recomenda‑se avaliação ambulatorial.,BAIXA,1.0,58,2823.92
+classificacao_urgencia,zero_shot,Dor intensa no peito e dificuldade para respirar.,"**Urgência: ALTA**
+
+1. **Sintomas**  
+   - Dor intensa no peito (possivelmente retrosternal, de início súbito).  
+   - Dificuldade para respirar (dispneia).  
+   - Possível sensação de aperto, palpitações ou sudorese.
+
+2. **Hipóteses diagnósticas**  
+   - Síndrome coronariana aguda (infarto do miocárdio ou angina instável).  
+   - Embolia pulmonar.",ALTA,1.0,112,3008.13
+classificacao_urgencia,few_shot,Dor intensa no peito e dificuldade para respirar.,ALTA,ALTA,1.0,175,736.62
+classificacao_urgencia,chain_of_thought,Dor intensa no peito e dificuldade para respirar.,"**Passo 1 – Identificação dos sintomas principais**  
+- Dor intensa no peito  
+- Dificuldade para respirar (dispneia)
+
+**Passo 2 – Avaliação dos sinais de gravidade**  
+- Dor torácica de alta intensidade é sinal de possível comprometimento cardiovascular ou pulmonar grave.  
+- Dispneia indica comprometimento respiratório ou circulatório.  
+- Ambos os sintomas podem estar associados a condições que ameaçam a vida (infarto do miocárdio, embol",ALTA,1.0,185,2779.19
+classificacao_urgencia,role_prompting,Dor intensa no peito e dificuldade para respirar.,**Vermelho** – necessidade de avaliação e intervenção imediata.,ALTA,0.0,55,2727.32
+classificacao_urgencia,zero_shot,Tosse constante e febre há quatro dias.,"**Urgência:** MEDIA  
+
+1. **Sintomas**  
+   - Tos",MEDIA,1.0,110,2547.57
+classificacao_urgencia,few_shot,Tosse constante e febre há quatro dias.,MEDIA,MEDIA,1.0,173,1062.05
+classificacao_urgencia,chain_of_thought,Tosse constante e febre há quatro dias.,"**Passo 1 – Identificação dos sintomas principais**  
+- Tosse constante  
+- Febre (presente há 4 dias)
+
+**Passo 2 – Avaliação de sinais de gravidade**  
+- Não há relato de dispneia, dor torácica, hemoptóise, confusão mental, cianose ou sinais de descompensação hemodinâmica.  
+- Nenhum dado de temperatura extremamente alta (> 39,5 °C) ou piora rápida.
+
+**Passo 3 – Consideração da duração e intensidade**  
+- Febre e tosse há 4 dias indicam um quadro em evolução, mas ainda dentro de um período típico de infecção respiratória aguda (viral ou bacter",MEDIA,0.0,183,5222.15
+classificacao_urgencia,role_prompting,Tosse constante e febre há quatro dias.,**MEDIA**,MEDIA,1.0,53,1639.73
+classificacao_urgencia,zero_shot,Senti tontura e visão embaçada após desmaiar.,,ALTA,0.0,115,6144.21
+classificacao_urgencia,few_shot,Senti tontura e visão embaçada após desmaiar.,ALTA,ALTA,1.0,178,1288.5
+classificacao_urgencia,chain_of_thought,Senti tontura e visão embaçada após desmaiar.,,ALTA,0.0,188,3283.37
+classificacao_urgencia,role_prompting,Senti tontura e visão embaçada após desmaiar.,,ALTA,0.0,58,2939.41
+classificacao_urgencia,zero_shot,Coriza e leve dor de garganta.,,BAIXA,0.0,107,3242.86
+classificacao_urgencia,few_shot,Coriza e leve dor de garganta.,BAIXA,BAIXA,1.0,170,1147.95
+classificacao_urgencia,chain_of_thought,Coriza e leve dor de garganta.,"**Passo 1 – Identificação dos sintomas principais**  
+- Coriza (corrimento nasal).  
+- Dor de garganta leve.
+
+**Passo 2 – Avaliação de",BAIXA,0.0,180,2810.83
+classificacao_urgencia,role_prompting,Coriza e leve dor de garganta.,Verde,BAIXA,0.0,50,2951.39
+extracao_dados_clinicos,zero_shot,Estou com febre alta e tosse seca há 3 dias. Tomei dipirona.,"**1. Sintomas**  
+- Febre alta (últimos 3 dias)  
+- Tosse seca (últimos 3 dias)  
+- Uso de dipirona (antipirético) sem alívio completo relatado  
+
+**2. Hipóteses diagnósticas**  
+- Infecção viral respiratória aguda (ex.: influenza, COVID‑19, rinovírus)  
+- Pneumonia bacteriana incipiente  
+- Síndrome gripal com complicação de bronquite aguda  
+- Outras causas de febre e tosse seca (ex.: faringite viral, alergia, refluxo gastroesofágico)  
+
+**3. Conduta inicial**  
+- **Avaliação clínica rápida**: aferir temperatura, frequência cardíaca","{'sintomas': ['febre alta', 'tosse seca'], 'duracao': '3 dias', 'medicamentos': ['dipirona'], 'intensidade': 'alta'}",0.0,99,2817.45
+extracao_dados_clinicos,few_shot,Estou com febre alta e tosse seca há 3 dias. Tomei dipirona.,"{'sintomas': ['febre', 'tosse seca'], 'duracao': 'há 3 dias', 'medicamentos': ['dipirona'], 'intensidade':","{'sintomas': ['febre alta', 'tosse seca'], 'duracao': '3 dias', 'medicamentos': ['dipirona'], 'intensidade': 'alta'}",0.0,215,3065.55
+extracao_dados_clinicos,chain_of_thought,Estou com febre alta e tosse seca há 3 dias. Tomei dipirona.,"**Passo 1 – Sintomas identificados**  
+- Febre alta  
+- Tosse seca  
+
+**Passo 2 – Duração**  
+- 3 dias (início há três dias e ainda presente)
+
+**Passo 3 – Medicamentos citados**  
+- Dipirona (utilizada como antitérmico/analgésico)
+
+**Passo 4 – Intensidade dos sintomas**  
+- **Febre:** descrita como “alta”, indicando temperatura provavelmente > 38,5 °C.  
+- **Tosse:** seca, sem menção de produção de escarro, sugerindo irritativa e possivelmente intensa.
+
+---
+
+### CONCLUSÃO:
+**Diagnóstico mais provável:** Infecção viral aguda do trato respiratório superior (ex.: influenza ou COVID‑19) apresentando febre alta e tosse seca.
+
+**Conduta sugerida:**
+1. **Avaliação clínica presencial** para verificar sinais","{'sintomas': ['febre alta', 'tosse seca'], 'duracao': '3 dias', 'medicamentos': ['dipirona'], 'intensidade': 'alta'}",0.0,165,3839.59
+extracao_dados_clinicos,role_prompting,Estou com febre alta e tosse seca há 3 dias. Tomei dipirona.,"**Informações clínicas extraídas**
+
+| Campo | Detalhe |
+|-------|---------|
+| **Queixa principal** | Febre alta e tosse seca |
+| **Duração dos sintomas** | 3 dias |
+| **Medicação já utilizada** | Dipirona (paracetamol) – tomada (dose e frequência não especificadas) |
+| **Outros sintomas mencionados** | Nenhum outro sintoma relatado |
+| **Fatores de alívio/piora** | Não especificado |
+| **Histórico médico relevante** | Não informado |
+| **Alergias conhecidas** | Não informado |
+| **Uso de outros medicamentos** | Não informado |
+| **Impressão inicial** | Febre de curta duração associada a tosse seca – possível infecção respiratória aguda (viral ou bacteriana). Avaliação adicional (ex.: exame físico, oximetria, exames laboratoriais) pode ser necessária para definir etiologia e necessidade de antibiótico ou outra intervenção. |","{'sintomas': ['febre alta', 'tosse seca'], 'duracao': '3 dias', 'medicamentos': ['dipirona'], 'intensidade': 'alta'}",0.0,42,2308.2
+extracao_dados_clinicos,zero_shot,Dor moderada no estômago desde ontem e uso de omeprazol.,"**1. Sintomas**  
+- Dor moderada no estômago (epigástrio) iniciada ontem.  
+- Uso de omeprazol (presumivelmente como automedicação ou tratamento em curso).  
+
+**2. Hipóteses diagnósticas**  
+- **Gastrite aguda** (possível irritação da mucosa gástrica).  
+- **Úlcera péptica** (úlcera gástrica ou duodenal).  
+- **Doença do refluxo gastroesofágico (DRGE)** com dor epigástrica.","{'sintomas': ['dor no estômago'], 'duracao': 'desde ontem', 'medicamentos': ['omeprazol'], 'intensidade': 'moderada'}",0.0,96,2893.4
+extracao_dados_clinicos,few_shot,Dor moderada no estômago desde ontem e uso de omeprazol.,"{'sintomas': ['dor no estômago'], 'duracao': 'desde ontem', 'medicamentos': ['omeprazol'], 'intensidade': 'moderada'}","{'sintomas': ['dor no estômago'], 'duracao': 'desde ontem', 'medicamentos': ['omeprazol'], 'intensidade': 'moderada'}",1.0,212,2315.41
+extracao_dados_clinicos,chain_of_thought,Dor moderada no estômago desde ontem e uso de omeprazol.,"**Passo 1 – Sintomas identificados**  
+- Dor no estômago (dor epigástrica).  
+
+**Passo 2 – Duração**  
+- Início ontem → aproximadamente 1 dia de evolução.  
+
+**Passo 3 – Medicamentos citados**  
+- Omeprazol (inibidor de bomba de prótons) em uso.  
+
+**Passo 4 – Intensidade dos sintomas**  
+- Dor descrita como **moderada**.  
+
+---
+
+### CONCLUSÃO:
+**Diagnóstico mais provável:** *Dispepsia/gastrite ag","{'sintomas': ['dor no estômago'], 'duracao': 'desde ontem', 'medicamentos': ['omeprazol'], 'intensidade': 'moderada'}",0.0,162,3332.6
+extracao_dados_clinicos,role_prompting,Dor moderada no estômago desde ontem e uso de omeprazol.,"**Informações clínicas extraídas**
+
+| Campo | Detalhe |
+|-------|--------|
+| **Sintoma principal** | Dor moderada no estômago |
+| **Início** | Desde ontem (≈ 24‑48 h) |
+| **Intensidade** | Moderada (escala de dor 4‑5/10, presumindo) |
+| **Localização** | Região epigástrica / estômago (não especificado mais detalhadamente) |
+| **Frequência / duração** | Dor presente continuamente desde o início, sem menção de alívio ou piora intermitente |
+| **Medicação em uso** | Omeprazol (inibidor de bomba de prótons) – dose e frequência não informados |
+| **Fatores de alívio/piora** | Não descritos |
+| **Sinais de alarme** | Não relatados (sem vômitos, sangue,","{'sintomas': ['dor no estômago'], 'duracao': 'desde ontem', 'medicamentos': ['omeprazol'], 'intensidade': 'moderada'}",0.0,39,3846.71
+extracao_dados_clinicos,zero_shot,Falta de ar intensa desde esta manhã.,"**1. Sintomas**  
+- Falta de ar (dispneia) intensa, início súbito nesta manhã.  
+
+**2. Hipóteses diagnósticas** (principais causas de dispneia aguda e intensa)  
+- Embolia pulmonar.  
+- Exacerbação de asma ou DPOC.  
+- Insuficiência cardíaca aguda (edema pulmonar).  
+- Pneumotórax espontâneo.  
+- Pneumonia ou outra infecção respiratória grave.  
+- Crise de ansiedade/pânico (se houver fatores psicogênicos).  
+- Síndrome coronariana aguda com dispneia como sintoma predominante.  
+
+**3. Conduta inicial** (triagem e manejo imediato)  
+1. **Avaliar","{'sintomas': ['falta de ar'], 'duracao': 'desde esta manhã', 'medicamentos': [], 'intensidade': 'alta'}",0.0,89,3189.78
+extracao_dados_clinicos,few_shot,Falta de ar intensa desde esta manhã.,"{'sintomas': ['falta de ar'], 'duracao': 'desde esta manhã', 'medicamentos': [], 'intensidade': 'alta'}","{'sintomas': ['falta de ar'], 'duracao': 'desde esta manhã', 'medicamentos': [], 'intensidade': 'alta'}",1.0,205,3206.75
+extracao_dados_clinicos,chain_of_thought,Falta de ar intensa desde esta manhã.,"**Passo 1 – Identificação dos sintomas**  
+- Falta de ar (dispneia) – descrita como “intensa”.
+
+**Passo 2 – Duração**  
+- Início “desde esta manhã” → sintoma presente há algumas horas (≤ 12 h).
+
+**Passo 3 – Medicamentos citados**  
+- Nenhum medicamento foi mencionado.
+
+**Passo 4 – Intensidade","{'sintomas': ['falta de ar'], 'duracao': 'desde esta manhã', 'medicamentos': [], 'intensidade': 'alta'}",0.0,155,3412.75
+extracao_dados_clinicos,role_prompting,Falta de ar intensa desde esta manhã.,"**Informações clínicas extraídas**
+
+| Campo                     | Valor extraído do relato |
+|---------------------------|--------------------------|
+| **Queixa principal**      | Falta de ar (dispneia)   |
+| **Descrição da queixa**   | Falta de ar **intensa** |
+| **Início**                | **Desde esta manhã** (início agudo, poucas horas atrás) |
+| **Duração**               | Aproximadamente algumas horas (desde o início da manhã) |
+| **Intensidade/Gravidade** | **Int","{'sintomas': ['falta de ar'], 'duracao': 'desde esta manhã', 'medicamentos': [], 'intensidade': 'alta'}",0.0,32,2978.18
+extracao_dados_clinicos,zero_shot,Dor de cabeça leve há dois dias sem uso de medicamentos.,"**1. Sintomas**  
+- Cefaleia de intensidade leve.  
+- Duração: 2 dias.  
+- Não utilizou medicação analgésica.
+
+**2. Hipóteses diagnósticas**  
+- Cefaleia tensional (mais comum, dor leve, sem fatores de alerta).  
+- Cefaleia de início recente, possivelmente secundária a:  
+  - Fadiga, estresse ou má postura.  
+  - Desidratação ou alterações de sono.  
+  - Uso de álcool, cafeína ou alterações hormonais.  
+- Cefaleia secundária a causas menos prováveis (ex.: sinusite, hipertensão, infecção viral) – a considerar se surgirem sinais de alerta.
+
+**3. Conduta inicial**  
+1. **Anamnese detalhada**  
+   - Localização, padrão, fatores desencadeantes/aliviantes, presença de fotofobia, fonofobia, náuseas/vômitos.  
+   - História de trauma craniano, febre, rigidez de nuca, alterações visuais, alterações neurológicas.  
+   - Hábitos de","{'sintomas': ['dor de cabeça'], 'duracao': 'dois dias', 'medicamentos': [], 'intensidade': 'leve'}",0.0,91,2793.42
+extracao_dados_clinicos,few_shot,Dor de cabeça leve há dois dias sem uso de medicamentos.,"{'sintomas': ['dor de cabeça'], 'duracao': 'há dois dias', 'medicamentos': [], 'intensidade': 'leve'}","{'sintomas': ['dor de cabeça'], 'duracao': 'dois dias', 'medicamentos': [], 'intensidade': 'leve'}",0.0,207,2090.24
+extracao_dados_clinicos,chain_of_thought,Dor de cabeça leve há dois dias sem uso de medicamentos.,"**Passo 1 – Identificação dos sintomas**  
+- Cefaleia (dor de cabeça).
+
+**Passo 2 – Identificação da duração**  
+- Início há 2 dias.
+
+**Passo 3 – Identificação de medicamentos citados**  
+- Não há uso de medicamentos relatado.
+
+**Passo 4 – Determinação da intensidade dos sintomas**  
+- Intensidade descrita como “leve”.
+
+---
+
+### Síntese das informações clínicas
+| Item                | Dados extraídos                     |
+|---------------------|--------------------------------------|
+| Sintoma principal   | Dor de cabeça (cefaleia)             |
+| Duração             | 2 dias                               |
+| Medicação           | Nenhuma (sem uso de medicamentos)   |
+| Intensidade         | Leve                                 |
+| Sinais de","{'sintomas': ['dor de cabeça'], 'duracao': 'dois dias', 'medicamentos': [], 'intensidade': 'leve'}",0.0,157,3476.18
+extracao_dados_clinicos,role_prompting,Dor de cabeça leve há dois dias sem uso de medicamentos.,"**Informações clínicas extraídas**
+
+| Campo                     | Valor extraído do relato |
+|---------------------------|---------------------------|
+| **Sintoma principal**    | Dor de cabeça |
+| **Intensidade**           | Leve |
+| **Duração**               | 2 dias |
+| **Uso de medicação**      | Não há uso de medicamentos (até o momento) |
+| **Fatores de alívio/aggravamento** | Não informados |
+| **Outros sintomas associados** | Não informados |
+| **Histórico relevante**  | Não informado |
+| **Antecedentes médicos**  | Não informado |
+| **Alergias**              | Não informado |
+| **Observações adicionais**| Nenhuma outra queixa foi mencionada. |
+
+*Observação:* Para uma avaliação completa, seria importante obter informações adicionais, como localização da dor, padrão (contínua ou intermitente), presença de náuseas, fotofobia, alterações visuais, fatores desencadeantes, histórico de cefaleia prévia, uso de álcool ou cafeína, estresse, entre outros. Caso o paciente apresente piora, novos sintomas ou necessidade de alívio, recomenda‑se procurar atendimento médico.","{'sintomas': ['dor de cabeça'], 'duracao': 'dois dias', 'medicamentos': [], 'intensidade': 'leve'}",0.0,34,3325.27
+extracao_dados_clinicos,zero_shot,Febre e dores musculares fortes há 5 dias tomando paracetamol.,"**1. Sintomas**  
+- Febre (há 5 dias)  
+- Dores musculares intensas (mialgia)  
+- Uso de paracetamol para alívio da dor/temperatura  
+
+**2. Hipóteses diagnósticas**  
+- **Infecção viral aguda** (ex.: influenza, COVID‑19, outras viroses respiratórias)  
+- **Dengue** (especialmente se houver histórico de exposição a mosquitos e região endêmica)  
+- **Febre tifoide ou outras infecções bacterianas sistêmicas**  
+- **Mialgia por esforço ou trauma** (menos provável sem relato de atividade física)  
+- **Reação a medicação** (paracetamol – rara, mas pode causar hepatotoxicidade se em dose excessiva)  
+
+**3. Conduta inicial**  
+1. **Avaliação rápida** (triagem):  
+   - Medir temperatura, pressão arterial, frequência cardíaca, frequência respiratória, saturação de O₂.  
+   - Verificar sinais de alarme: conf","{'sintomas': ['febre', 'dores musculares'], 'duracao': '5 dias', 'medicamentos': ['paracetamol'], 'intensidade': 'alta'}",0.0,98,4074.85
+extracao_dados_clinicos,few_shot,Febre e dores musculares fortes há 5 dias tomando paracetamol.,"{'sintomas': ['febre', 'dores musculares'], 'duracao': '5 dias', 'medicamentos': ['paracetamol'], 'intensidade': 'alta'}","{'sintomas': ['febre', 'dores musculares'], 'duracao': '5 dias', 'medicamentos': ['paracetamol'], 'intensidade': 'alta'}",1.0,214,2027.11
+extracao_dados_clinicos,chain_of_thought,Febre e dores musculares fortes há 5 dias tomando paracetamol.,"**Passo 1 – Sintomas identificados**  
+- Febre  
+- Dores musculares (mialgia) fortes  
+
+**Passo 2 – Duração**  
+- 5 dias de evolução  
+
+**Passo 3 – Medicamentos citados**  
+- Paracetamol (utilizado como antitérmico/analgésico)  
+
+**Passo 4 – Intensidade dos sintomas**  
+- Dor muscular descrita como “forte” (intensa)  
+
+---
+
+### CONCLUSÃO:
+**Diagnóstico mais provável:** Síndrome gripal / infecção viral aguda (ex.: Influenza).  
+
+**Cond","{'sintomas': ['febre', 'dores musculares'], 'duracao': '5 dias', 'medicamentos': ['paracetamol'], 'intensidade': 'alta'}",0.0,164,3586.23
+extracao_dados_clinicos,role_prompting,Febre e dores musculares fortes há 5 dias tomando paracetamol.,"**Informações clínicas extraídas**
+
+| Campo                     | Dados informados pelo paciente |
+|---------------------------|---------------------------------|
+| **Queixa principal**      | Febre e dores musculares fortes |
+| **Duração dos sintomas**  | 5 dias                           |
+| **Medicação em uso**      | Paracetamol (dose e frequência não especificadas) |
+| **Intensidade da dor**    | Descrita como “forte” (sem escala numérica) |
+| **Outros sintomas**       | Não relatados (ausência de tosse, dor de garganta, etc.) |
+| **Fatores de alívio**     | Uso de paracetamol (efeito não especificado) |
+| **Fatores de piora**       | Não informados","{'sintomas': ['febre', 'dores musculares'], 'duracao': '5 dias', 'medicamentos': ['paracetamol'], 'intensidade': 'alta'}",0.0,41,2629.9
+sumarizacao_clinica,zero_shot,"Paciente relata febre baixa, tosse seca e fadiga persistente há cinco dias, sem melhora significativa.","**1. Sintomas**  
+- Febre baixa (≈ 37,5 °C) – início há 5 dias.  
+- Tosse seca, contínua.  
+- Fadiga persistente, sem melhora.  
+- Sem relato de dispneia, dor torácica, rinorreia, coriza ou alterações gastrointestinais.  
+
+**2. Hipóteses diagnósticas**  
+- Infecção viral respiratória aguda (ex.: COVID‑19, influenza, rinovírus).  
+- Síndrome gripal atípica.  
+- Infecção bacteriana secundária (menos provável sem febre alta ou expectoração).  
+- Exacerbação de doença pulmonar subjacente (asma, DPOC) – a ser descartada.  
+- Outras causas de febre de origem desconhecida (ex.: infecção urinária, febre de origem inflamatória) – menos prováveis dado o quadro respiratório predominante.  
+
+**3. Conduta inicial**  
+1. **Avaliação clínica imediata**","Paciente apresenta febre baixa, tosse seca e fadiga persistente há cinco dias.",0.0,112,3814.06
+sumarizacao_clinica,few_shot,"Paciente relata febre baixa, tosse seca e fadiga persistente há cinco dias, sem melhora significativa.","Paciente apresenta febre baixa, tosse seca e fadiga persistente há cinco dias, sem","Paciente apresenta febre baixa, tosse seca e fadiga persistente há cinco dias.",0.0,177,3454.83
+sumarizacao_clinica,chain_of_thought,"Paciente relata febre baixa, tosse seca e fadiga persistente há cinco dias, sem melhora significativa.","**Passo 1 – Sintomas principais**  
+- Febre baixa (≈ 37,5 °C)  
+- Tosse seca  
+- Fadiga persistente  
+- Duração: 5 dias, sem melhora significativa  
+
+**Passo 2 – Remoção de informações redundantes**  
+Não há dados adicionais (ex.: comorbidades, uso de medicação, exames) que precisem ser descartados. O relato contém apenas os sintomas acima, que já foram isolados.
+
+**Passo 3 – Organização em linguagem clínica objetiva**  
+Paciente adulto apresenta febre de baixa intensidade, tosse não produtiva e cansaço contínuo há cinco dias, evoluindo sem alívio. Não há relato de dispneia, dor torácica, rinorreia ou","Paciente apresenta febre baixa, tosse seca e fadiga persistente há cinco dias.",0.0,172,4390.93
+sumarizacao_clinica,role_prompting,"Paciente relata febre baixa, tosse seca e fadiga persistente há cinco dias, sem melhora significativa.","**Resumo do relato clínico:**  
+- **Sintomas:** febre baixa, tosse seca e fadiga persistente.  
+- **Duração:** 5 dias.  
+- **Evolução:** sem melhora significativa.","Paciente apresenta febre baixa, tosse seca e fadiga persistente há cinco dias.",0.0,55,1430.24
+sumarizacao_clinica,zero_shot,Paciente refere dores musculares intensas e febre alta após viagem recente.,"**1. Sintomas**  
+- Dor muscular intensa, difusa (mialgia)  
+- Febre alta (≥ 38,5 °C)  
+- História de viagem recente (destino, duração e exposições ainda não detalhadas)  
+
+**2. Hipóteses diagnósticas**  
+- **Infecções virais**: influenza, COVID‑19, dengue, chikungunya, Zika.  
+- **Infecções parasitárias**: malária (especialmente se viagem a áreas endêmicas).  
+- **Infecções",Paciente apresenta dores musculares intensas e febre alta após viagem recente.,0.0,103,3847.58
+sumarizacao_clinica,few_shot,Paciente refere dores musculares intensas e febre alta após viagem recente.,Paciente apresenta dores musculares intensas e febre alta após viagem recente.,Paciente apresenta dores musculares intensas e febre alta após viagem recente.,1.0,168,1837.62
+sumarizacao_clinica,chain_of_thought,Paciente refere dores musculares intensas e febre alta após viagem recente.,"**Passo 1 – Sintomas principais**  
+- Dor muscular intensa (mialgia)  
+- Febre alta  
+- História de viagem recente  
+
+**Passo 2 – Remoção de informações redundantes**  
+Não há dados adicionais (ex.: tosse, rash, diarreia, antecedentes) que precisem ser descartados.
+
+**Passo 3 – Organização em linguagem clínica objetiva**",Paciente apresenta dores musculares intensas e febre alta após viagem recente.,0.0,163,2985.0
+sumarizacao_clinica,role_prompting,Paciente refere dores musculares intensas e febre alta após viagem recente.,"**Resumo do relato clínico**
+
+- **Queixa principal:** Dores musculares intensas e febre alta.  
+- **História recente:** Sintomas iniciados após viagem recente.  
+- **Tempo de evolução:** Não especificado.  
+- **Outros dados relevantes:** Não foram mencionados outros sintomas, antecedentes médicos ou uso de medicação.  
+
+**Impressão inicial:** Síndrome febril com mialgia pós‑viagem, requer avaliação para possíveis infecções tropicais, doenças transmitidas por vetores ou outras etiologias infecciosas. Avaliação clínica detalhada e exames laboratoriais são indicados.",Paciente apresenta dores musculares intensas e febre alta após viagem recente.,0.0,46,2229.86
+sumarizacao_clinica,zero_shot,Paciente relata dor abdominal após refeições e episódios de náusea.,"**1. Sintomas**  
+- Dor abdominal de início pós‑prandial (após as refeições).  
+- Náuseas intermitentes, sem vômito relatado.  
+- Ausência de febre, diarreia ou constipação mencionada.  
+
+**2. Hipóteses diagnósticas**  
+- Dispepsia funcional ou gastrite péptica.  
+- Úlcera duodenal/ gástrica.  
+- Síndrome do intestino irritável (tipo predominante de dor pós‑prandial).  
+- Colecistite ou dispepsia biliar (especialmente se dor localizada no quadrante superior direito).  
+- Pancreatite crônica (menos provável sem outros sinais).  
+
+**3. Conduta inicial**  
+- Anamnese detalhada: padrão da dor (localização, irradiação, duração), fatores de alívio/agravamento, uso de anti‑inflamatórios, álcool, tabaco, dieta, histórico familiar de doença gastrointestinal.  
+- Exame físico completo, com ênfase em inspeção e palpação abdominal, busca por sinais de icterícia ou massa.  
+- Solicitar exames laborator",Paciente apresenta dor abdominal associada à alimentação e episódios de náusea.,0.0,104,2870.87
+sumarizacao_clinica,few_shot,Paciente relata dor abdominal após refeições e episódios de náusea.,Paciente apresenta dor abdominal associada à alimentação e episódios de náusea.,Paciente apresenta dor abdominal associada à alimentação e episódios de náusea.,1.0,169,2212.23
+sumarizacao_clinica,chain_of_thought,Paciente relata dor abdominal após refeições e episódios de náusea.,"**Passo 1 – Identificação dos sintomas principais**  
+- Dor abdominal de início pós‑prandial.  
+- Náuseas intermitentes.  
+
+**Passo 2 – Remoção de informações redundantes**  
+Não há dados adicionais (febre, vômito, alterações de hábito intestinal, fatores de alívio ou piora específicos). Mantém‑se apenas os sintomas acima.
+
+**Passo 3 – Organização em linguagem clínica objetiva**  
+- **Queixa principal:** dor abdominal que surge após as refeições.  
+- **Sintoma associado:** náuseas recorrentes.  
+- **Tempo de evolução:** não especificado.  
+- **Fatores de alívio/piora:** não informados.  
+- **História médica prévia, medicações, alergias:** não disponíveis",Paciente apresenta dor abdominal associada à alimentação e episódios de náusea.,0.0,164,3093.59
+sumarizacao_clinica,role_prompting,Paciente relata dor abdominal após refeições e episódios de náusea.,"**Resumo do relato clínico:**  
+- Queixa principal: dor abdominal que ocorre após as refeições.  
+- Sintomas associados: episódios de náusea.  
+- Temporalidade: dor relacionada à ingestão de alimentos.  
+- Ausência de informações adicionais (ex.: intensidade da dor, duração, fatores de alívio ou piora, presença de vômito, alterações no hábito intestinal, etc.).",Paciente apresenta dor abdominal associada à alimentação e episódios de náusea.,0.0,47,2340.59
+sumarizacao_clinica,zero_shot,Paciente relata falta de ar leve durante esforço físico e cansaço constante.,"**1. Sintomas**  
+- Dispneia leve ao esforço físico (ex.: subir escadas, caminhar rápido).  
+- Cansaço/fadiga constante, mesmo em atividades de rotina.  
+- Negativa de dor torácica, palpitações, edema periférico ou ortopneia (não relatados).  
+
+**2. Hipóteses diagnósticas**  
+- **Doença cardiovascular:** insuficiência cardíaca de início leve, doença arterial coronariana, arritmia.  
+- **Doença pulmonar:** asma brônquica, doença pulmonar obstrutiva crônica incipiente, hipertensão pulmonar.  
+- **Anemia ou outras causas hematológicas:** redução da capacidade de transporte de oxigênio.  
+- **Descondicionamento físico / síndrome de fadiga crônica:** especialmente se o paciente tem estilo de vida sedentário.  
+- **Distúrbios metabólicos:** hipotireoidismo, desequilíbrios eletrolíticos",Paciente apresenta dispneia leve ao esforço e fadiga constante.,0.0,104,5074.07
+sumarizacao_clinica,few_shot,Paciente relata falta de ar leve durante esforço físico e cansaço constante.,Paciente apresenta falta de ar leve ao esforço físico e cansaço constante.,Paciente apresenta dispneia leve ao esforço e fadiga constante.,0.0,169,1779.98
+sumarizacao_clinica,chain_of_thought,Paciente relata falta de ar leve durante esforço físico e cansaço constante.,"**Passo 1 – Sintomas principais**  
+- Dispneia leve ao esforço físico.  
+- Cansaço/fadiga constante.
+
+**Passo 2 – Eliminação de redundâncias**  
+Não há relatos de dor torácica, palpitações, edema, tosse, sibilos ou fatores desencadeantes específicos. As queixas são limitadas à falta de ar durante atividade e sensação de cansaço persistente.
+
+**Passo 3 – Organização em linguagem clínica objetiva**  
+
+| Item | Descrição |
+|------|-----------|
+| Queixa principal | Dispneia de grau leve associada ao esforço físico. |
+| História da doença atual |",Paciente apresenta dispneia leve ao esforço e fadiga constante.,0.0,164,2638.51
+sumarizacao_clinica,role_prompting,Paciente relata falta de ar leve durante esforço físico e cansaço constante.,"**Resumo objetivo do relato clínico:**  
+- Queixa principal: dispneia leve ao esforço físico.  
+- Sintoma associado: fadiga constante.",Paciente apresenta dispneia leve ao esforço e fadiga constante.,0.0,47,2290.0
+sumarizacao_clinica,zero_shot,"Paciente com dor de garganta, coriza e espirros frequentes desde segunda-feira.","**1. Sintomas**  
+- Dor de garganta (odinofagia) iniciada na segunda‑feira.  
+- Coriza (secreção nasal clara).  
+- Espirros frequentes.  
+- Sem relato de febre, tosse produtiva, dor torácica ou dispneia.  
+
+**2. Hipóteses diagnósticas**  
+- Rinite viral aguda (ex.: rinovírus, coronavírus sazonal).  
+- Faringite viral (adenovírus, rinovírus, influenza).  
+- Rinite alérgica (se histórico de alergia ou exposição a alérgenos).  
+- Faringite bacteriana (menos provável na ausência de febre e exsudato).  
+
+**3. Conduta inicial**  
+- **Anamnese detalhada**: duração exata dos sintomas, presença de febre, contato com casos de infecção respiratória, histórico de alergias, uso de medicações.  
+- **Exame físico**: inspeção da orofaringe (verificar exsudato, eritema), avaliação de linfonodos cervicais, inspeção nasal e pulmonar.  
+- **Orientações**:  
+  - H",Paciente apresenta sintomas respiratórios leves iniciados na segunda-feira.,0.0,103,2844.57
+sumarizacao_clinica,few_shot,"Paciente com dor de garganta, coriza e espirros frequentes desde segunda-feira.","Paciente apresenta dor de garganta, coriza e espirros frequentes desde segunda-feira.",Paciente apresenta sintomas respiratórios leves iniciados na segunda-feira.,0.0,168,3972.89
+sumarizacao_clinica,chain_of_thought,"Paciente com dor de garganta, coriza e espirros frequentes desde segunda-feira.","**Passo 1 – Sintomas principais**  
+- Dor de garganta (odinofagia)  
+- Coriza (rinorreia)  
+- Espirros frequentes  
+
+**Passo 2 – Eliminação de redundâncias**  
+Não há informações adicionais; todos os dados relatados são relevantes e não se repetem.
+
+**Passo 3 – Organização em linguagem clínica objetiva**  
+Paciente apresenta quadro de 3‑4 dias de odinofagia associada a rinorreia e espirros frequentes, sem relato de febre, tosse produtiva, dor facial ou piora dos sintomas. Não há antecedentes relevantes mencionados.
+
+---
+
+**RESUMO CLÍNICO**  
+Paciente adulto com início sú",Paciente apresenta sintomas respiratórios leves iniciados na segunda-feira.,0.0,163,2634.59
+sumarizacao_clinica,role_prompting,"Paciente com dor de garganta, coriza e espirros frequentes desde segunda-feira.","**Resumo objetivo do relato clínico:**  
+- **Queixa principal:** dor de garganta.  
+- **Sintomas associados:** coriza e espirros frequentes.  
+- **Início:** segunda‑feira (há X dias).  
+- **Evolução:** sintomas persistentes desde o início, sem relato de febre, tosse produtiva ou outras queixas.",Paciente apresenta sintomas respiratórios leves iniciados na segunda-feira.,0.0,46,2074.1

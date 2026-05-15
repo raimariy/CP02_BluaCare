@@ -1,6 +1,5 @@
 import os
 import time
-
 from ollama import Client
 from dotenv import load_dotenv
 

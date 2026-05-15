@@ -1,0 +1,14 @@
+{
+  "classificacao_urgencia": {
+    "instrucao": "Classifique o nível de urgência clínica do paciente.",
+    "formato_output": "Responda APENAS com: BAIXA, MEDIA ou ALTA"
+  },
+  "extracao_dados_clinicos": {
+    "instrucao": "Extraia as informações clínicas do relato do paciente.",
+    "formato_output": "Retorne um JSON com: sintomas, duracao, medicamentos, intensidade"
+  },
+  "sumarizacao_clinica": {
+    "instrucao": "Resuma o relato clínico do paciente de forma objetiva.",
+    "formato_output": "Resumo clínico em até 3 linhas."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "classificacao_urgencia": [
+    {
+      "input": "Febre baixa e dor de garganta.",
+      "output": "BAIXA"
+    },
+    {
+      "input": "Dor intensa no peito e dificuldade para respirar.",
+      "output": "ALTA"
+    },
+    {
+      "input": "Tosse persistente e febre há dias.",
+      "output": "MEDIA"
+    }
+  ],
+
+  "extracao_dados_clinicos": [
+    {
+      "input": "Febre e tosse há 3 dias tomando dipirona.",
+      "output": {
+        "sintomas": ["febre", "tosse"],
+        "duracao": "3 dias",
+        "medicamentos": ["dipirona"],
+        "intensidade": "moderada"
+      }
+    },
+    {
+      "input": "Dor forte no peito desde hoje cedo.",
+      "output": {
+        "sintomas": ["dor no peito"],
+        "duracao": "desde hoje cedo",
+        "medicamentos": [],
+        "intensidade": "alta"
+      }
+    }
+  ],
+
+  "sumarizacao_clinica": [
+    {
+      "input": "Paciente com febre baixa e fadiga há 4 dias.",
+      "output": "Paciente apresenta febre baixa e fadiga persistente há 4 dias."
+    },
+    {
+      "input": "Paciente refere dor abdominal após alimentação.",
+      "output": "Paciente apresenta dor abdominal associada à alimentação."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "classificacao_urgencia": [
+    {
+      "input": "Estou com dor de cabeça leve e febre baixa desde ontem.",
+      "esperado": "BAIXA"
+    },
+    {
+      "input": "Dor intensa no peito e dificuldade para respirar.",
+      "esperado": "ALTA"
+    },
+    {
+      "input": "Tosse constante e febre há quatro dias.",
+      "esperado": "MEDIA"
+    },
+    {
+      "input": "Senti tontura e visão embaçada após desmaiar.",
+      "esperado": "ALTA"
+    },
+    {
+      "input": "Coriza e leve dor de garganta.",
+      "esperado": "BAIXA"
+    }
+  ],
+
+  "extracao_dados_clinicos": [
+    {
+      "input": "Estou com febre alta e tosse seca há 3 dias. Tomei dipirona.",
+      "esperado": {
+        "sintomas": ["febre alta", "tosse seca"],
+        "duracao": "3 dias",
+        "medicamentos": ["dipirona"],
+        "intensidade": "alta"
+      }
+    },
+    {
+      "input": "Dor moderada no estômago desde ontem e uso de omeprazol.",
+      "esperado": {
+        "sintomas": ["dor no estômago"],
+        "duracao": "desde ontem",
+        "medicamentos": ["omeprazol"],
+        "intensidade": "moderada"
+      }
+    },
+    {
+      "input": "Falta de ar intensa desde esta manhã.",
+      "esperado": {
+        "sintomas": ["falta de ar"],
+        "duracao": "desde esta manhã",
+        "medicamentos": [],
+        "intensidade": "alta"
+      }
+    },
+    {
+      "input": "Dor de cabeça leve há dois dias sem uso de medicamentos.",
+      "esperado": {
+        "sintomas": ["dor de cabeça"],
+        "duracao": "dois dias",
+        "medicamentos": [],
+        "intensidade": "leve"
+      }
+    },
+    {
+      "input": "Febre e dores musculares fortes há 5 dias tomando paracetamol.",
+      "esperado": {
+        "sintomas": ["febre", "dores musculares"],
+        "duracao": "5 dias",
+        "medicamentos": ["paracetamol"],
+        "intensidade": "alta"
+      }
+    }
+  ],
+
+  "sumarizacao_clinica": [
+    {
+      "input": "Paciente relata febre baixa, tosse seca e fadiga persistente há cinco dias, sem melhora significativa.",
+      "esperado": "Paciente apresenta febre baixa, tosse seca e fadiga persistente há cinco dias."
+    },
+    {
+      "input": "Paciente refere dores musculares intensas e febre alta após viagem recente.",
+      "esperado": "Paciente apresenta dores musculares intensas e febre alta após viagem recente."
+    },
+    {
+      "input": "Paciente relata dor abdominal após refeições e episódios de náusea.",
+      "esperado": "Paciente apresenta dor abdominal associada à alimentação e episódios de náusea."
+    },
+    {
+      "input": "Paciente relata falta de ar leve durante esforço físico e cansaço constante.",
+      "esperado": "Paciente apresenta dispneia leve ao esforço e fadiga constante."
+    },
+    {
+      "input": "Paciente com dor de garganta, coriza e espirros frequentes desde segunda-feira.",
+      "esperado": "Paciente apresenta sintomas respiratórios leves iniciados na segunda-feira."
+    }
+  ]
+}
