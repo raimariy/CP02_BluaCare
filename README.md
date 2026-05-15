@@ -4,12 +4,13 @@ Toolkit Python que aplica 4 técnicas de prompting (Zero-Shot, Few-Shot, Chain-o
 
 ## 👥 Grupo — BluaCare
 
-|                 Nome                       |   RM   |
-| Ana Clara Alcântara Lopes                  | 568463 |
-| Caroline Ceccon Rodrigues de Almeida       | 567964 |
-| Izabely dos Santos Silva                   | 567088 |
+| Nome | RM |
+|------|-----|
+| Ana Clara Alcântara Lopes | 568463 |
+| Caroline Ceccon Rodrigues de Almeida | 567964 |
+| Izabely dos Santos Silva | 567088 |
 | Natalia Heloisa Rocha de Alcantara Bezerra | 568570 |
-| Raissa Marinho de Jesus Viana              | 568301 |
+| Raissa Marinho de Jesus Viana | 568301 |
 
 ---
 
